@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+title: "AI'Han for Kids: Bilge — Code, Evaluation Suite, and Reproducibility Package"
+message: "If you use this code, rubric, or evaluation results in your research, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Bozkurt
+    given-names: Ayhan
+    orcid: "https://orcid.org/0009-0000-6638-8544"
+    affiliation: "AI'Han Academy"
+repository-code: "https://github.com/ayhanbzkrt/bilge-aihan-kids"
+url: "https://huggingface.co/ayhanbzkrt/Bilge-9B-AIHan-Kids"
+license: MIT
+version: "3.0.0"
+date-released: "2026-12-17"
+keywords:
+  - turkish
+  - bilge
+  - ai-literacy
+  - information-literacy
+  - children
+  - qlora
+  - sft
+  - libraries
+references:
+  - type: generic
+    title: "AI'Han for Kids: Bilge (Bilge-9B-AIHan-Kids LoRA Adapter)"
+    authors:
+      - family-names: Bozkurt
+        given-names: Ayhan
+        orcid: "https://orcid.org/0009-0000-6638-8544"
+    url: "https://huggingface.co/ayhanbzkrt/Bilge-9B-AIHan-Kids"
+    year: 2026
+  - type: data
+    title: "TR-AIHan-Kids-Literacy Dataset"
+    authors:
+      - family-names: Bozkurt
+        given-names: Ayhan
+        orcid: "https://orcid.org/0009-0000-6638-8544"
+    url: "https://huggingface.co/datasets/ayhanbzkrt/TR-AIHan-Kids-Literacy"
+    year: 2026

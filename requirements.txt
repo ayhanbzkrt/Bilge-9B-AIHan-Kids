@@ -1,0 +1,12 @@
+# Core inference & evaluation dependencies
+torch>=2.3.0
+transformers>=4.46.0
+peft>=0.22.0
+accelerate>=0.34.0
+datasets>=2.20.0
+gradio>=4.44.0
+pandas>=2.2.0
+matplotlib>=3.8.0
+
+# Optional for 4-bit NF4 quantization (Linux/CUDA environments)
+# bitsandbytes>=0.46.1

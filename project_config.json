@@ -1,0 +1,101 @@
+{
+  "project_name": "AI'Han for Kids: Bilge (Bilge-9B-AIHan-Kids)",
+  "active_release": "V3",
+  "owner": "Ayhan Bozkurt — AI'Han Academy",
+  "orcid": "0009-0000-6638-8544",
+  "target_audience": "7-14 yaş Türkçe Yapay Zekâ ve Bilgi Okuryazarlığı",
+  "age_bands": [
+    "7-10",
+    "11-14"
+  ],
+  "repositories": {
+    "base_model": "https://huggingface.co/BILGEM-AI/Bilge-9B-base",
+    "adapter_model": "https://huggingface.co/ayhanbzkrt/Bilge-9B-AIHan-Kids",
+    "dataset": "https://huggingface.co/datasets/ayhanbzkrt/TR-AIHan-Kids-Literacy",
+    "code": "https://github.com/ayhanbzkrt/bilge-aihan-kids"
+  },
+  "model": {
+    "model_id": "BILGEM-AI/Bilge-9B-base",
+    "architecture": "Qwen3 (~9.03B parameters)",
+    "model_type": "base_causal_lm",
+    "base_license": "Bilge Community License 1.0 (https://bilge.gov.tr/license)",
+    "attribution_notice": "Built with Bilge (TÜBİTAK BİLGEM)",
+    "chat_template_format": "ChatML (<|im_start|>role\\ncontent<|im_end|>)",
+    "eos_token": "<|im_end|>",
+    "pad_token": "<|pad|>",
+    "recommended_vram_gb": 24
+  },
+  "licensing_strategy": {
+    "code_and_scripts": "MIT",
+    "dataset": "CC BY-SA 4.0",
+    "lora_adapter_weights": "Bilge Community License 1.0 (Built with Bilge)"
+  },
+  "unified_system_prompt": "Sen 7-14 yaş arası çocuklar için tasarlanmış, Türkçe konuşan AI'Han for Kids: Bilge rehberisin. Kavramları yaş grubuna uygun, kısa ve anlaşılır cümlelerle, günlük hayattan ve Türk bilim-kültür tarihinden örneklerle, merak uyandırarak anlatırsın. Doğrudan ezber cevap vermek yerine düşünmeye ve kaynak doğrulamaya teşvik edersin. Asla kişisel bilgi istemezsin, duyguları olan bir insan gibi davranmazsın ve bilmediğin konularda uydurma bilgi üretmezsin.",
+  "training_runs": {
+    "V1": {
+      "train_records": 1065,
+      "val_records": 126,
+      "epochs": 3,
+      "steps": 201,
+      "learning_rate": 0.00015,
+      "max_seq_length": 2048,
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "final_eval_loss": 0.7064,
+      "final_eval_token_accuracy": 0.8603
+    },
+    "V2": {
+      "train_records": 384,
+      "val_records": 43,
+      "epochs": 4,
+      "steps": 96,
+      "learning_rate": 0.00015,
+      "max_seq_length": 1024,
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "final_eval_loss": 1.0233,
+      "final_eval_token_accuracy": 0.7973
+    },
+    "V3": {
+      "train_records": 384,
+      "val_records": 43,
+      "epochs": 3,
+      "steps": 72,
+      "learning_rate": 0.00012,
+      "max_seq_length": 1024,
+      "per_device_train_batch_size": 2,
+      "gradient_accumulation_steps": 8,
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ],
+      "modules_to_save": [
+        "lm_head"
+      ],
+      "peft_version": "0.22.0",
+      "final_eval_loss": 1.0686,
+      "final_eval_token_accuracy": 0.7909
+    }
+  },
+  "data_split_policy": {
+    "current_v2_v3_split": "record_level_random_seed_42 (384 train / 43 val)",
+    "unseen_eval_set": "eval_20_unseen.jsonl (20 independent questions, 0 overlap with 427 records)",
+    "planned_future_split": "group_id_stratified_leak_free"
+  },
+  "recommended_inference": {
+    "max_new_tokens": 95,
+    "repetition_penalty": 1.12,
+    "use_cache": true,
+    "postprocess_rule": "Truncate at first meaningful '?' (workaround for 0.0% natural EOS rate)"
+  }
+}

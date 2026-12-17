@@ -1,0 +1,13 @@
+AI'Han for Kids: Bilge (Bilge-9B-AIHan-Kids)
+Copyright (c) 2026 Ayhan Bozkurt — AI'Han Academy (ORCID: 0009-0000-6638-8544)
+
+Built with Bilge (TÜBİTAK BİLGEM BILGEM-AI/Bilge-9B-base).
+
+Layered Licensing Summary:
+- Code, evaluation scripts, and Gradio interface in this repository: MIT License (see LICENSE).
+- Curated dataset (hosted separately at Hugging Face: ayhanbzkrt/TR-AIHan-Kids-Literacy): CC BY-SA 4.0.
+- Fine-tuned model / LoRA adapter weights (hosted separately at Hugging Face: ayhanbzkrt/Bilge-9B-AIHan-Kids):
+  TÜBİTAK BİLGEM Bilge Community License 1.0 (https://bilge.gov.tr/license).
+
+This project is an independent educational domain adaptation and does not claim
+institutional endorsement or co-authorship by TÜBİTAK BİLGEM.
